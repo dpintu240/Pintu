@@ -513,15 +513,15 @@
 
         /* Responsive Fixes - Perfectly Balanced for Mobile & Desktop */
         @media screen and (max-width: 992px) {
-            .hero, #home {
+            .hero {
                 flex-direction: column !important;
                 text-align: center !important;
                 padding-top: 100px !important;
             }
-            .hero-image, #home img {
+            .hero-image {
                 margin: 20px auto 0 auto !important;
             }
-            .hero p, #home p {
+            .hero p {
                 margin: 0 auto 2rem auto !important;
             }
             .social-links {
@@ -540,7 +540,7 @@
             nav a {
                 margin: 0 0.5rem !important;
             }
-            .hero h1, #home h1 {
+            .hero h1 {
                 font-size: 2.3rem !important;
             }
         }
@@ -755,6 +755,75 @@
         header nav a { color: #fff !important; }
         header nav a::after { background: linear-gradient(90deg,#fde68a,#fbcfe8) !important; }
         header nav a:hover, header nav a.pp-active { color: #fde68a !important; }
+    </style>
+    <style id="responsive-fix">
+        /* ===== Responsive fixes: desktop (>992px) is untouched ===== */
+
+        /* Grids that can never be wider than the screen (same result as before on desktop) */
+        .research-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); }
+        #certifications > div[style*="grid-template-columns"] {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important; }
+
+        /* ---------- Tablet & below ---------- */
+        @media screen and (max-width: 992px) {
+            html { overflow-x: hidden; scroll-padding-top: 100px; }
+
+            .hero { min-height: auto !important; padding: 110px 1.5rem 60px !important; gap: 2rem !important; }
+            .hero-content { flex: none; width: 100%; }
+            .hero p { text-align: center !important; }
+            .hero div[style*="flex-wrap: wrap"] { justify-content: center; }
+            .pp-stats { max-width: 480px; margin-left: auto; margin-right: auto; }
+
+            /* Photo: no desktop-only shift; frame follows the photo size */
+            .hero-image { flex: none; width: fit-content; max-width: 100%; transform: none; margin: 0 auto !important; }
+            .hero-image img { width: min(300px, 72vw); height: auto; aspect-ratio: 5 / 6; }
+            .hero-image::after { top: 15px; left: 15px; right: auto; width: 100%; height: 100%; }
+
+            .section-title, .section-subtitle { text-align: center; }
+        }
+
+        /* ---------- Compact header (logo on top, swipeable menu below) ---------- */
+        @media screen and (max-width: 860px) {
+            .nav-container { flex-direction: column !important; align-items: center !important;
+                gap: .3rem !important; padding: .55rem 1rem .4rem !important; }
+            .logo { font-size: 1.3rem; }
+            header nav { display: flex; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+                scrollbar-width: none; }
+            header nav::-webkit-scrollbar { display: none; }
+            header nav a { flex: 0 0 auto; margin: 0 !important; padding: .35rem .7rem; font-size: .9rem; white-space: nowrap; }
+            header nav a:first-child { margin-left: auto !important; }
+            header nav a:last-child  { margin-right: auto !important; }
+            header nav a::after { bottom: 0; }
+        }
+
+        /* ---------- Phones ---------- */
+        @media screen and (max-width: 768px) {
+            .hero { padding: 108px 1.25rem 48px !important; }
+            .hero p { font-size: 1rem; }
+            .social-links { gap: .7rem !important; margin-bottom: 2rem !important; }
+            .social-links a { padding: .5rem 1rem; font-size: .85rem; }
+
+            section:not(.hero) { padding: 56px 1.25rem !important; }   /* also fixes #contact (inline padding: 60px 0) */
+            .section-title { font-size: 1.9rem; line-height: 1.25; }
+            .section-subtitle { margin-bottom: 2rem; }
+
+            .about-grid, .academic-grid { gap: 2rem !important; }
+            .about-text p { text-align: left !important; font-size: 1rem; }
+            .skills-container, .academic-box { padding: 1.4rem !important; }
+            .academic-box h3 { font-size: 1.25rem; margin-bottom: 1.4rem; }
+            .skill-tags { gap: .6rem; }
+
+            .research-grid, #certifications > div[style*="grid-template-columns"] { gap: 1.25rem !important; }
+            .research-image { height: 180px; }
+            .research-content { padding: 1.25rem; }
+            .research-content h3 { font-size: 1.1rem; }
+
+            /* 16px stops iOS from zooming the page when a field is tapped */
+            #contact input, #contact textarea { font-size: 16px !important; }
+
+            footer { padding: 1.75rem 1rem; }
+            #pp-top { right: 14px; bottom: 14px; }
+        }
     </style>
 </head>
 <body>
