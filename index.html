@@ -757,6 +757,11 @@
         header nav a:hover, header nav a.pp-active { color: #fde68a !important; }
     </style>
     <style id="responsive-fix">
+        /* Decorative backgrounds must not widen the page (mobile + "Desktop site") */
+        main { display: block; position: relative; overflow: hidden; overflow: clip; }
+        /* Keeps each section pattern inside its own section */
+        #about, #education, #research, #certifications, #contact { position: relative; }
+
         /* ===== Responsive fixes: desktop (>992px) is untouched ===== */
 
         /* Grids that can never be wider than the screen (same result as before on desktop) */
@@ -823,6 +828,51 @@
 
             footer { padding: 1.75rem 1rem; }
             #pp-top { right: 14px; bottom: 14px; }
+        }
+    </style>
+<style id="mobile-header-and-intro">
+        /* Intro paragraph justified in every view */
+        #home p[style*="justify"] { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; }
+        /* Phones: name on the left, all six menu items visible in a 3 x 2 grid */
+        @media screen and (max-width: 860px) {
+            header .nav-container { align-items: stretch !important; }
+            html { scroll-padding-top: 132px !important; }
+            #home { padding-top: 16px !important; }
+            #home .about-text p, #about .about-text p { text-align: justify !important; hyphens: auto; }
+            header .logo { align-self: flex-start !important; text-align: left !important; margin: 0 !important; }
+            header nav { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: .25rem !important;
+                width: 100% !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+            header .nav-container nav a { margin: 0 !important; padding: .4rem 0 !important; text-align: center; font-size: .85rem !important; white-space: nowrap; }
+        }
+    </style>
+<style id="one-line-menu">
+        @media screen and (max-width: 860px) {
+            header .nav-container { padding-left: .6rem !important; padding-right: .6rem !important; }
+            header nav { display: flex !important; flex-wrap: nowrap; justify-content: space-between; gap: 0 !important; }
+            header .nav-container nav a { flex: 0 0 auto; padding: .4rem 0 !important; font-size: clamp(9.5px, 3.05vw, 14px) !important; letter-spacing: 0; }
+            html { scroll-padding-top: 100px !important; }
+        }
+        /* "Let's Collaborate" text */
+        #contact h3 ~ p { text-align: justify !important; text-align-last: center; hyphens: auto; -webkit-hyphens: auto; }
+    </style>
+<style id="design-polish">
+        /* Profile links: an even 3 x 2 grid */
+        .social-links { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem !important; width: 100%; max-width: 560px; }
+        .social-links a { justify-content: center; align-items: center; text-align: center; width: 100%; margin: 0 !important; padding: .65rem .4rem !important; border-radius: 14px !important; white-space: nowrap; }
+        @media screen and (max-width: 992px) {
+            .social-links { margin-left: auto !important; margin-right: auto !important; }
+            /* Photo first, as a round portrait */
+            .hero-image { order: -1; margin: 0 auto 1.25rem !important; width: 190px !important; max-width: 190px !important; flex: 0 0 auto !important; }
+            .hero-image img { width: 190px !important; height: 190px !important; object-fit: cover; object-position: center top; border-radius: 50% !important; border-width: 6px !important; }
+            .hero-image::after { border-radius: 50% !important; }
+        }
+        @media screen and (max-width: 600px) {
+            .pp-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+            .pp-stat { padding-left: 2px !important; padding-right: 2px !important; }
+            .pp-stat span { font-size: clamp(7.5px, 2.2vw, 10px) !important; letter-spacing: 0 !important; }
+            .social-links { gap: .45rem !important; }
+            .social-links a { flex-direction: column; gap: .3rem !important; font-size: clamp(10px, 2.9vw, 13px) !important; padding: .6rem .15rem !important; }
+            .social-links a i { font-size: 1.15rem; margin: 0 !important; }
         }
     </style>
 </head>
@@ -903,7 +953,7 @@
             <div class="about-grid">
                 <div class="about-text">
                     <p style="text-align: justify; margin-bottom: 1.5rem;">
-        I have recently embarked on my doctoral journey as a PhD Research Scholar at <strong>Raiganj University</strong>, specializing in Geography and Environmental Science. Building upon a strong academic foundation in Fluvial Geomorphology, my research focuses on the <em>"Geospatial Modelling of Multi-Hazard Risk in the Rangit River Basin: Integrating Flood and Landslide Modelling."</em>
+        I have recently embarked on my doctoral journey as a PhD Research Scholar at <strong>Raiganj University</strong>, specializing in Geography and Environmental Science. Building upon a strong academic foundation in Fluvial Geomorphology, my research focuses on the <em>"Geospatial Modelling of Multi-Hazard Risk in the Rangit River Basin Integrating Flood and Landslide Modelling."</em>
                     </p>
                     <p style="text-align: justify; margin-bottom: 1.5rem;">
         I am deeply passionate about bridging the gap between traditional geographical studies and modern computational intelligence. My work involves the application of Geographic Information Systems (GIS), Remote Sensing, Machine Learning (ML), Deep Learning (DL), and Multi-Criteria Decision-Making (MCDM) techniques to model complex hydrological behaviors and evaluate environmental vulnerabilities.
@@ -949,7 +999,7 @@
                             <div class="timeline-date"> 2025 - Present</div>
                             <h4>Ph.D. in Geography</h4>
                             <h5><a href="https://raiganjuniversity.ac.in/" target="_blank" style="text-decoration: none; color: inherit;">Raiganj University</a></h5>
-                            <p>Research Focus: Geospatial Modelling of Multi-Hazard Risk in the Rangit River Basin: Integrating Flood and Landslide Modelling.</p>
+                            <p>Research Focus: Geospatial Modelling of Multi-Hazard Risk in the Rangit River Basin Integrating Flood and Landslide.</p>
                         </div>
 
                         <!-- Education Item 2 -->
@@ -1051,7 +1101,7 @@
                     <img src="https://placehold.co/600x400/1e293b/94a3b8?text=PhD+Research" alt="PhD Thesis Project" class="research-image">
                     <div class="research-content">
                         <span class="journal-tag">Ongoing Doctoral Research</span>
-                        <h3>Geospatial Modelling of Multi-Hazard Risk in the Rangit River Basin</h3>
+                        <h3>Geospatial Modelling of Multi-Hazard Risk in the Rangit River Basin Integrating Flood and Landslide.</h3>
                         <p class="authors"><strong>Pintu Das</strong></p>
                         <p>Focusing on integrating flood and landslide susceptibility zonation, soil erosion management, and sub-watershed prioritization utilizing high-resolution geospatial datasets and advanced analytical techniques.</p>
                         <a href="#about" class="research-link">
